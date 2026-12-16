@@ -59,12 +59,12 @@ struct TVShowDetailView: View {
                     Text(detailsOverview)
                         .foregroundStyle(.secondary)
                         .textSelection(.enabled)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
-                .padding(.horizontal)
+                .padding(.horizontal, 20)
                 .padding(.bottom, 24)
             }
         }
-        .ignoresSafeArea(edges: .top)
         .navigationBarTitleDisplayMode(.inline)
         .sheet(isPresented: $isShowingShareSheet) {
             ShareSheet(items: [show.name])
@@ -85,6 +85,7 @@ struct TVShowDetailView: View {
         VStack(alignment: .leading, spacing: 8) {
             Text(show.name)
                 .font(.largeTitle.bold())
+                .fixedSize(horizontal: false, vertical: true)
             HStack(spacing: 8) {
                 Label(String(format: "%.1f", show.voteAverage), systemImage: "star.fill")
                     .foregroundStyle(.yellow)

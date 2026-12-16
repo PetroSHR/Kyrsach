@@ -59,12 +59,12 @@ struct MovieDetailView: View {
                     Text(detailsOverview)
                         .foregroundStyle(.secondary)
                         .textSelection(.enabled)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
-                .padding(.horizontal)
+                .padding(.horizontal, 20)
                 .padding(.bottom, 24)
             }
         }
-        .ignoresSafeArea(edges: .top)
         .navigationBarTitleDisplayMode(.inline)
         .sheet(isPresented: $isShowingShareSheet) {
             ShareSheet(items: [movie.title])
@@ -85,6 +85,7 @@ struct MovieDetailView: View {
         VStack(alignment: .leading, spacing: 8) {
             Text(movie.title)
                 .font(.largeTitle.bold())
+                .fixedSize(horizontal: false, vertical: true)
             HStack(spacing: 8) {
                 Label(String(format: "%.1f", movie.voteAverage), systemImage: "star.fill")
                     .foregroundStyle(.yellow)
