@@ -1,0 +1,34 @@
+import Combine
+import Foundation
+
+@MainActor
+final class MovieViewModel: ObservableObject {
+    @Published private(set) var popularMovies: [Movie] = []
+    @Published private(set) var trendingMovies: [Movie] = []
+    @Published private(set) var isLoading = false
+    @Published var errorMessage: String?
+
+    private let client: TMDBClient
+
+    init(client: TMDBClient = .shared) {
+        self.client = client
+    }
+
+    func loadMovies() async {
+        guard !isLoading else { return }
+        isLoading = true
+        errorMessage = nil
+        defer { isLoading = false }
+
+        do {
+            async let popular = client.fetchMovies(from: .popularMovies)
+            async let trending = client.fetchMovies(from: .trendingMovies)
+            let (popularResult, trendingResult) = try await (popular, trending)
+            popularMovies = popularResult
+            trendingMovies = trendingResult
+        } catch {
+            errorMessage = error.localizedDescription
+        }
+    }
+}
+

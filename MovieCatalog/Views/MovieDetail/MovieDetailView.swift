@@ -1,0 +1,117 @@
+import SwiftUI
+
+struct MovieDetailView: View {
+    let movie: Movie
+
+    @StateObject private var viewModel: MovieDetailViewModel
+    @EnvironmentObject private var watchLaterStore: WatchLaterStore
+    @State private var isShowingShareSheet = false
+
+    init(movie: Movie) {
+        self.movie = movie
+        _viewModel = StateObject(wrappedValue: MovieDetailViewModel(movieID: movie.id))
+    }
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 18) {
+                PosterImageView(path: movie.backdropPath ?? movie.posterPath, size: "w780")
+                    .frame(maxWidth: .infinity)
+                    .frame(height: 250)
+                    .clipped()
+
+                VStack(alignment: .leading, spacing: 16) {
+                    titleBlock
+
+                    HStack(spacing: 12) {
+                        Button {
+                            watchLaterStore.toggle(movie)
+                        } label: {
+                            Label(
+                                watchLaterStore.contains(movie) ? "Збережено" : "Дивитись пізніше",
+                                systemImage: watchLaterStore.contains(movie) ? "bookmark.fill" : "bookmark"
+                            )
+                        }
+                        .buttonStyle(.borderedProminent)
+
+                        Button {
+                            isShowingShareSheet = true
+                        } label: {
+                            Label("Поділитися", systemImage: "square.and.arrow.up")
+                        }
+                        .buttonStyle(.bordered)
+                    }
+
+                    if viewModel.isLoading && viewModel.details == nil {
+                        ProgressView()
+                    } else if let error = viewModel.errorMessage, viewModel.details == nil {
+                        ErrorView(message: error) {
+                            Task { await viewModel.loadDetails() }
+                        }
+                    }
+
+                    if let details = viewModel.details {
+                        detailMetadata(details)
+                    }
+
+                    Text("Опис")
+                        .font(.title3.bold())
+                    Text(detailsOverview)
+                        .foregroundStyle(.secondary)
+                        .textSelection(.enabled)
+                }
+                .padding(.horizontal)
+                .padding(.bottom, 24)
+            }
+        }
+        .ignoresSafeArea(edges: .top)
+        .navigationBarTitleDisplayMode(.inline)
+        .sheet(isPresented: $isShowingShareSheet) {
+            ShareSheet(items: [movie.title])
+        }
+        .task {
+            await viewModel.loadDetails()
+        }
+    }
+
+    private var detailsOverview: String {
+        guard let overview = viewModel.details?.overview, !overview.isEmpty else {
+            return movie.overview
+        }
+        return overview
+    }
+
+    private var titleBlock: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text(movie.title)
+                .font(.largeTitle.bold())
+            HStack(spacing: 8) {
+                Label(String(format: "%.1f", movie.voteAverage), systemImage: "star.fill")
+                    .foregroundStyle(.yellow)
+                if !movie.year.isEmpty {
+                    Text(movie.year)
+                }
+            }
+            .font(.subheadline)
+            .foregroundStyle(.secondary)
+        }
+    }
+
+    @ViewBuilder
+    private func detailMetadata(_ details: MovieDetail) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            if !details.genres.isEmpty {
+                Text(details.genres.map(\.name).joined(separator: " · "))
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+            }
+            if let runtime = details.runtime {
+                Label("\(runtime) хв", systemImage: "clock")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+            }
+        }
+    }
+}
+
+
