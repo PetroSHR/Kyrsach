@@ -1,4 +1,7 @@
-# Movie Catalog (SwiftUI)
+# Kyrsach
+
+## Movie Catalog (SwiftUI)
+
 
 SwiftUI-каркас каталогу фільмів за індивідуальним завданням №10.
 
