@@ -21,14 +21,13 @@ final class TMDBClient {
     }
 
     private func request<Response: Decodable>(_ endpoint: TMDBEndpoint) async throws -> Response {
-        let token = AppConfig.tmdbAccessToken.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !token.isEmpty else {
-            throw TMDBError.missingAccessToken
+        let apiKey = AppConfig.tmdbAPIKey.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !apiKey.isEmpty else {
+            throw TMDBError.missingAPIKey
         }
 
-        var urlRequest = URLRequest(url: try endpoint.makeURL())
+        var urlRequest = URLRequest(url: try endpoint.makeURL(apiKey: apiKey))
         urlRequest.httpMethod = "GET"
-        urlRequest.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
         urlRequest.setValue("application/json", forHTTPHeaderField: "Accept")
 
         let (data, response) = try await session.data(for: urlRequest)

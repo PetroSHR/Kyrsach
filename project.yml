@@ -1,0 +1,22 @@
+name: Kyrsach
+options:
+  bundleIdPrefix: com.petroshr
+  deploymentTarget:
+    iOS: "17.0"
+targets:
+  MovieCatalog:
+    type: application
+    platform: iOS
+    configFiles:
+      Debug: Configuration/Secrets.xcconfig
+      Release: Configuration/Secrets.xcconfig
+    sources:
+      - path: MovieCatalog
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.petroshr.MovieCatalog
+        PRODUCT_NAME: MovieCatalog
+        SWIFT_VERSION: "5.0"
+        GENERATE_INFOPLIST_FILE: NO
+        INFOPLIST_FILE: MovieCatalog/Info.plist
+        TARGETED_DEVICE_FAMILY: "1,2"

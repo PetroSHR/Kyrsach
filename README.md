@@ -30,8 +30,8 @@ SwiftUI-каталог фільмів за індивідуальним завд
 2. Створи в корені репозиторію новий target типу iOS App з інтерфейсом SwiftUI та назвою MovieCatalog.
 3. Додай наявні Swift-файли з папки MovieCatalog до нового target. Якщо Xcode згенерував шаблонні App або ContentView файли, прибери їх із target або заміни так, щоб у застосунку була лише одна точка входу @main — MovieCatalogApp.swift.
 4. Встанови deployment target iOS 17 або новіший.
-5. Скопіюй Configuration/Secrets.xcconfig.example у Configuration/Secrets.xcconfig і встав свій TMDB API Read Access Token у TMDB_ACCESS_TOKEN.
-6. Під’єднай Secrets.xcconfig як Base Configuration для Debug і Release. У налаштуваннях Info додай ключ TMDBAccessToken зі значенням $(TMDB_ACCESS_TOKEN).
+5. Скопіюй Configuration/Secrets.xcconfig.example у Configuration/Secrets.xcconfig і встав свій TMDB API key у TMDB_API_KEY.
+6. XcodeGen під’єднує Secrets.xcconfig як Base Configuration для Debug і Release. Значення TMDB_API_KEY передається у Info.plist як TMDBAPIKey.
 7. Збери застосунок і запусти його в iOS Simulator. Перевір списки, постери, деталі, «Дивитись пізніше» та поширення.
 8. Закоміть і запуш зміни Xcode-проєкту та виправлення в main.
 

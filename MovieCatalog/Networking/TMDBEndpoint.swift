@@ -16,10 +16,13 @@ enum TMDBEndpoint {
         }
     }
 
-    func makeURL() throws -> URL {
+    func makeURL(apiKey: String) throws -> URL {
         var components = URLComponents(string: "https://api.themoviedb.org")
         components?.path = path
-        components?.queryItems = [URLQueryItem(name: "language", value: "uk-UA")]
+        components?.queryItems = [
+            URLQueryItem(name: "language", value: "uk-UA"),
+            URLQueryItem(name: "api_key", value: apiKey)
+        ]
 
         guard let url = components?.url else {
             throw TMDBError.invalidURL

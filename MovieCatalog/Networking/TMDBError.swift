@@ -1,7 +1,7 @@
 import Foundation
 
 enum TMDBError: LocalizedError {
-    case missingAccessToken
+    case missingAPIKey
     case invalidURL
     case invalidResponse
     case httpStatus(Int)
@@ -9,8 +9,8 @@ enum TMDBError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .missingAccessToken:
-            return "Додайте TMDB Access Token у налаштуваннях Xcode."
+        case .missingAPIKey:
+            return "Додайте TMDB API key у Configuration/Secrets.xcconfig."
         case .invalidURL:
             return "Не вдалося створити адресу запиту."
         case .invalidResponse:
