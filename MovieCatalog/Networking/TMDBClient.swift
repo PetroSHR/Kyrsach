@@ -20,6 +20,15 @@ final class TMDBClient {
         try await request(.movieDetails(id: id))
     }
 
+    func fetchTVShows(from endpoint: TMDBEndpoint) async throws -> [TVShow] {
+        let response: TMDBListResponse<TVShow> = try await request(endpoint)
+        return response.results
+    }
+
+    func fetchTVShowDetails(id: Int) async throws -> TVShowDetail {
+        try await request(.tvShowDetails(id: id))
+    }
+
     private func request<Response: Decodable>(_ endpoint: TMDBEndpoint) async throws -> Response {
         let apiKey = AppConfig.tmdbAPIKey.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !apiKey.isEmpty else {

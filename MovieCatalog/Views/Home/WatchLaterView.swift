@@ -6,35 +6,28 @@ struct WatchLaterView: View {
 
     var body: some View {
         Group {
-            if store.movies.isEmpty {
+            if store.items.isEmpty {
                 ContentUnavailableView(
                     "Список порожній",
                     systemImage: "bookmark",
-                    description: Text("Збережені фільми з’являться тут.")
+                    description: Text("Збережені фільми й серіали з’являться тут.")
                 )
             } else {
                 List {
-                    ForEach(store.movies) { movie in
-                        NavigationLink(value: movie) {
-                            HStack(spacing: 12) {
-                                PosterImageView(path: movie.posterPath, size: "w185")
-                                    .frame(width: 56, height: 84)
-                                    .clipShape(RoundedRectangle(cornerRadius: 8))
-                                VStack(alignment: .leading, spacing: 6) {
-                                    Text(movie.title).font(.headline)
-                                    Text(movie.year).font(.caption).foregroundStyle(.secondary)
-                                }
-                            }
+                    ForEach(store.items) { item in
+                        NavigationLink(value: item) {
+                            row(for: item)
                         }
                     }
-                    .onDelete { offsets in
-                        for index in offsets.sorted(by: >) {
-                            store.remove(store.movies[index])
-                        }
-                    }
+                    .onDelete(perform: deleteItems)
                 }
-                .navigationDestination(for: Movie.self) { movie in
-                    MovieDetailView(movie: movie)
+                .navigationDestination(for: WatchLaterItem.self) { item in
+                    switch item {
+                    case .movie(let movie):
+                        MovieDetailView(movie: movie)
+                    case .tvShow(let show):
+                        TVShowDetailView(show: show)
+                    }
                 }
             }
         }
@@ -46,5 +39,41 @@ struct WatchLaterView: View {
             }
         }
     }
-}
 
+    @ViewBuilder
+    private func row(for item: WatchLaterItem) -> some View {
+        switch item {
+        case .movie(let movie):
+            mediaRow(title: movie.title, year: movie.year, posterPath: movie.posterPath, type: "Фільм")
+        case .tvShow(let show):
+            mediaRow(title: show.name, year: show.year, posterPath: show.posterPath, type: "Серіал")
+        }
+    }
+
+    private func mediaRow(title: String, year: String, posterPath: String?, type: String) -> some View {
+        HStack(spacing: 12) {
+            PosterImageView(path: posterPath, size: "w185")
+                .frame(width: 56, height: 84)
+                .clipShape(RoundedRectangle(cornerRadius: 8))
+            VStack(alignment: .leading, spacing: 6) {
+                Text(title).font(.headline)
+                HStack(spacing: 8) {
+                    Text(type)
+                    if !year.isEmpty { Text(year) }
+                }
+                .font(.caption)
+                .foregroundStyle(.secondary)
+            }
+        }
+    }
+
+    private func deleteItems(at offsets: IndexSet) {
+        let items = store.items
+        for index in offsets.sorted(by: >) {
+            switch items[index] {
+            case .movie(let movie): store.remove(movie)
+            case .tvShow(let show): store.remove(show)
+            }
+        }
+    }
+}

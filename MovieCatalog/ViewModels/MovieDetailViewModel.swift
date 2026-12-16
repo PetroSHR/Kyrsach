@@ -22,10 +22,23 @@ final class MovieDetailViewModel: ObservableObject {
         defer { isLoading = false }
 
         do {
-            details = try await client.fetchMovieDetails(id: movieID)
+            let loadedDetails = try await client.fetchMovieDetails(id: movieID)
+            try Task.checkCancellation()
+            details = loadedDetails
         } catch {
+            guard !error.isCancellation else {
+                errorMessage = nil
+                return
+            }
             errorMessage = error.localizedDescription
         }
+    }
+}
+
+private extension Error {
+    var isCancellation: Bool {
+        if self is CancellationError { return true }
+        return (self as? URLError)?.code == .cancelled
     }
 }
 

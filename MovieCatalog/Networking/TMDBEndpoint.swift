@@ -4,6 +4,9 @@ enum TMDBEndpoint {
     case popularMovies
     case trendingMovies
     case movieDetails(id: Int)
+    case popularTVShows
+    case trendingTVShows
+    case tvShowDetails(id: Int)
 
     private var path: String {
         switch self {
@@ -13,6 +16,12 @@ enum TMDBEndpoint {
             return "/3/trending/movie/week"
         case .movieDetails(let id):
             return "/3/movie/\(id)"
+        case .popularTVShows:
+            return "/3/tv/popular"
+        case .trendingTVShows:
+            return "/3/trending/tv/week"
+        case .tvShowDetails(let id):
+            return "/3/tv/\(id)"
         }
     }
 

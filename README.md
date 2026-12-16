@@ -1,39 +1,37 @@
 # Kyrsach
 
-## Movie Catalog (SwiftUI)
+## Movie & TV Catalog (SwiftUI)
 
-SwiftUI-каталог фільмів за індивідуальним завданням №10.
+SwiftUI-каталог фільмів і серіалів із даними TMDB.
 
 ## Реалізовано
 
-- Головний екран із популярними та трендовими фільмами TMDB.
-- Екран деталей з описом, рейтингом, жанрами, тривалістю та постером.
-- Локальний список «Дивитись пізніше» через UserDefaults.
-- Системне меню поширення назви фільму через Activity View.
-- Стани завантаження, помилки та повторного запиту.
+- Перемикач «Фільми / Серіали» з окремими популярними та трендовими списками.
+- Екрани деталей фільмів і серіалів із постерами, описом і рейтингами.
+- Для фільмів показуються жанри та тривалість; для серіалів — дата першого показу, жанри, тривалість епізоду, сезони й епізоди.
+- Спільний локальний список «Дивитись пізніше» з типом елемента; збережені фільми сумісні з попередньою версією.
+- Системне меню поширення назв фільмів і серіалів через Activity View.
+- Стани завантаження, помилки, повторного запиту й коректна обробка скасування.
 - Окремі файли для App, Models, Networking, ViewModels, Views, Persistence та Sharing.
 
 ## Структура
 
 - MovieCatalog/App — точка входу та конфігурація.
-- MovieCatalog/Models — моделі фільму, деталей і відповіді зі списком.
+- MovieCatalog/Models — моделі фільмів, серіалів, деталей і відповіді зі списком.
 - MovieCatalog/Networking — клієнт API, маршрути, помилки та URL постерів.
-- MovieCatalog/ViewModels — завантаження даних і стан екранів.
-- MovieCatalog/Views — головний екран, картки та деталі.
+- MovieCatalog/ViewModels — окреме завантаження фільмів, серіалів і деталей.
+- MovieCatalog/Views — головний екран, картки та екрани деталей.
 - MovieCatalog/Persistence — локальне збереження списку.
 - MovieCatalog/Sharing — інтеграція з iOS Activity View.
 - Configuration — локальна конфігурація секретів.
 
-## Інтеграція на Mac
+## Відкриття та запуск на Mac
 
-1. Відкрий клон репозиторію в Xcode. Якщо він уже є на Mac, спершу виконай git pull origin main.
-2. Створи в корені репозиторію новий target типу iOS App з інтерфейсом SwiftUI та назвою MovieCatalog.
-3. Додай наявні Swift-файли з папки MovieCatalog до нового target. Якщо Xcode згенерував шаблонні App або ContentView файли, прибери їх із target або заміни так, щоб у застосунку була лише одна точка входу @main — MovieCatalogApp.swift.
-4. Встанови deployment target iOS 17 або новіший.
-5. Скопіюй Configuration/Secrets.xcconfig.example у Configuration/Secrets.xcconfig і встав свій TMDB API key у TMDB_API_KEY.
-6. XcodeGen під’єднує Secrets.xcconfig як Base Configuration для Debug і Release. Значення TMDB_API_KEY передається у Info.plist як TMDBAPIKey.
-7. Збери застосунок і запусти його в iOS Simulator. Перевір списки, постери, деталі, «Дивитись пізніше» та поширення.
-8. Закоміть і запуш зміни Xcode-проєкту та виправлення в main.
+1. Відкрий `Kyrsach.xcodeproj` у Xcode. Для повторної генерації проєкту встанови [XcodeGen](https://github.com/yonaskolb/XcodeGen) і запусти `xcodegen generate`.
+2. Скопіюй `Configuration/Secrets.xcconfig.example` у `Configuration/Secrets.xcconfig` і встав свій TMDB API key у `TMDB_API_KEY`.
+3. `project.yml` під’єднує `Secrets.xcconfig` для Debug і Release. Значення `TMDB_API_KEY` передається в `Info.plist` як `TMDBAPIKey`.
+4. Вибери iOS Simulator і запусти scheme `MovieCatalog`.
+5. Перевір перемикач фільмів/серіалів, пошук даних, деталі, збереження, видалення та поширення обох типів.
 
 Не додавай Configuration/Secrets.xcconfig до Git: файл уже виключений через .gitignore.
 
@@ -45,7 +43,10 @@ SwiftUI-каталог фільмів за індивідуальним завд
 - GET /3/movie/popular
 - GET /3/trending/movie/week
 - GET /3/movie/{movie_id}
+- GET /3/tv/popular
+- GET /3/trending/tv/week
+- GET /3/tv/{series_id}
 
 Зображення будуються за схемою TMDB з базовим URL image.tmdb.org/t/p і розміром w500 або w780.
 
-Застосунок має містити помітне зазначення: “This product uses the TMDB API but is not endorsed or certified by TMDB.”
+На головному екрані показується читабельна атрибуція: “This product uses the TMDB API but is not endorsed or certified by TMDB.”

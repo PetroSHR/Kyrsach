@@ -24,11 +24,23 @@ final class MovieViewModel: ObservableObject {
             async let popular = client.fetchMovies(from: .popularMovies)
             async let trending = client.fetchMovies(from: .trendingMovies)
             let (popularResult, trendingResult) = try await (popular, trending)
+            try Task.checkCancellation()
             popularMovies = popularResult
             trendingMovies = trendingResult
         } catch {
+            guard !error.isCancellation else {
+                errorMessage = nil
+                return
+            }
             errorMessage = error.localizedDescription
         }
+    }
+}
+
+private extension Error {
+    var isCancellation: Bool {
+        if self is CancellationError { return true }
+        return (self as? URLError)?.code == .cancelled
     }
 }
 
