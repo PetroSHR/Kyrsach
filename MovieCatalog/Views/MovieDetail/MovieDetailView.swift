@@ -22,24 +22,16 @@ struct MovieDetailView: View {
                 VStack(alignment: .leading, spacing: 16) {
                     titleBlock
 
-                    HStack(spacing: 12) {
-                        Button {
-                            watchLaterStore.toggle(movie)
-                        } label: {
-                            Label(
-                                watchLaterStore.contains(movie) ? "Збережено" : "Дивитись пізніше",
-                                systemImage: watchLaterStore.contains(movie) ? "bookmark.fill" : "bookmark"
-                            )
+                    ViewThatFits(in: .horizontal) {
+                        HStack(spacing: 12) {
+                            watchLaterButton
+                            shareButton
                         }
-                        .buttonStyle(.borderedProminent)
 
-                        ShareLink(
-                            item: MediaShareFileExporter.movieFile(for: movie, details: viewModel.details),
-                            preview: SharePreview("\(movie.title).txt")
-                        ) {
-                            Label("Поділитися", systemImage: "square.and.arrow.up")
+                        VStack(alignment: .leading, spacing: 10) {
+                            watchLaterButton
+                            shareButton
                         }
-                        .buttonStyle(.bordered)
                     }
 
                     if viewModel.isLoading && viewModel.details == nil {
@@ -61,7 +53,7 @@ struct MovieDetailView: View {
                         .textSelection(.enabled)
                         .fixedSize(horizontal: false, vertical: true)
                 }
-                .padding(.horizontal, 20)
+                .padding(.horizontal, 28)
                 .padding(.bottom, 24)
             }
         }
@@ -93,6 +85,28 @@ struct MovieDetailView: View {
             .font(.subheadline)
             .foregroundStyle(.secondary)
         }
+    }
+
+    private var watchLaterButton: some View {
+        Button {
+            watchLaterStore.toggle(movie)
+        } label: {
+            Label(
+                watchLaterStore.contains(movie) ? "Збережено" : "Дивитись пізніше",
+                systemImage: watchLaterStore.contains(movie) ? "bookmark.fill" : "bookmark"
+            )
+        }
+        .buttonStyle(.borderedProminent)
+    }
+
+    private var shareButton: some View {
+        ShareLink(
+            item: MediaShareFileExporter.movieFile(for: movie, details: viewModel.details),
+            preview: SharePreview("\(movie.title).txt")
+        ) {
+            Label("Поділитися", systemImage: "square.and.arrow.up")
+        }
+        .buttonStyle(.bordered)
     }
 
     @ViewBuilder
