@@ -6,6 +6,9 @@ struct MovieDetailView: View {
     @StateObject private var viewModel: MovieDetailViewModel
     @EnvironmentObject private var watchLaterStore: WatchLaterStore
     @State private var isShowingShareSheet = false
+    @State private var isShowingShareError = false
+    @State private var shareErrorMessage = ""
+    @State private var shareFileURL: URL?
 
     init(movie: Movie) {
         self.movie = movie
@@ -35,7 +38,7 @@ struct MovieDetailView: View {
                         .buttonStyle(.borderedProminent)
 
                         Button {
-                            isShowingShareSheet = true
+                            prepareShareFile()
                         } label: {
                             Label("Поділитися", systemImage: "square.and.arrow.up")
                         }
@@ -66,8 +69,15 @@ struct MovieDetailView: View {
             }
         }
         .navigationBarTitleDisplayMode(.inline)
-        .sheet(isPresented: $isShowingShareSheet) {
-            ShareSheet(items: [movie.title])
+        .sheet(isPresented: $isShowingShareSheet, onDismiss: removeTemporaryShareFile) {
+            if let shareFileURL {
+                ShareSheet(items: [shareFileURL])
+            }
+        }
+        .alert("Не вдалося створити файл", isPresented: $isShowingShareError) {
+            Button("Гаразд", role: .cancel) {}
+        } message: {
+            Text(shareErrorMessage)
         }
         .task {
             await viewModel.loadDetails()
@@ -96,6 +106,23 @@ struct MovieDetailView: View {
             .font(.subheadline)
             .foregroundStyle(.secondary)
         }
+    }
+
+    private func prepareShareFile() {
+        do {
+            shareFileURL = try MediaShareFileExporter.movieFile(for: movie, details: viewModel.details)
+            isShowingShareSheet = true
+        } catch {
+            shareErrorMessage = error.localizedDescription
+            isShowingShareError = true
+        }
+    }
+
+    private func removeTemporaryShareFile() {
+        if let shareFileURL {
+            try? FileManager.default.removeItem(at: shareFileURL)
+        }
+        shareFileURL = nil
     }
 
     @ViewBuilder

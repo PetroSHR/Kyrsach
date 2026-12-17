@@ -4,6 +4,7 @@ struct HomeView: View {
     @StateObject private var movieViewModel = MovieViewModel()
     @StateObject private var tvShowViewModel = TVShowViewModel()
     @EnvironmentObject private var watchLaterStore: WatchLaterStore
+    @EnvironmentObject private var appearanceStore: AppearanceStore
     @State private var selectedKind: MediaKind = .movies
     @State private var isShowingWatchLater = false
 
@@ -22,6 +23,17 @@ struct HomeView: View {
             }
             .navigationTitle(selectedKind.navigationTitle)
             .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    Button {
+                        appearanceStore.toggleAppearance()
+                    } label: {
+                        Image(systemName: appearanceStore.isDarkMode ? "sun.max.fill" : "moon.fill")
+                    }
+                    .accessibilityLabel(
+                        appearanceStore.isDarkMode ? "Увімкнути світлу тему" : "Увімкнути темну тему"
+                    )
+                }
+
                 ToolbarItem(placement: .topBarTrailing) {
                     Button {
                         isShowingWatchLater = true
