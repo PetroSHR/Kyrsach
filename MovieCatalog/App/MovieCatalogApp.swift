@@ -33,8 +33,8 @@ final class AppearanceStore: ObservableObject {
         }
     }
 
-    func toggleAppearance() {
-        isDarkMode.toggle()
+    func setDarkMode(_ isDarkMode: Bool) {
+        self.isDarkMode = isDarkMode
         UserDefaults.standard.set(isDarkMode, forKey: Self.storageKey)
     }
 }

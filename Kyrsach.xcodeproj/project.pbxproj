@@ -35,6 +35,7 @@
 		DCD8817F0773E24FE20E0C8F /* Movie.swift in Sources */ = {isa = PBXBuildFile; fileRef = D398D06D5692356FF84292C8 /* Movie.swift */; };
 		F3082C47F58F8C1676A9F94E /* TVShow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52421E283B07A588345DAEDE /* TVShow.swift */; };
 		FD8F3ED2E33701E391441A49 /* MovieDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C54A92D52FC9519642125F00 /* MovieDetailView.swift */; };
+		F1F1F1F1F1F1F1F1F1F1F1F1 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2F2F2F2F2F2F2F2F2F2F2F2 /* SettingsView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -69,6 +70,7 @@
 		F0C3026036493220F45C593D /* TVShowDetail.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TVShowDetail.swift; sourceTree = "<group>"; };
 		F642725E92A6BA975B144364 /* TMDBClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TMDBClient.swift; sourceTree = "<group>"; };
 		FA11CEF64162A719E585950C /* AppConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppConfig.swift; sourceTree = "<group>"; };
+		F2F2F2F2F2F2F2F2F2F2F2F2 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -137,9 +139,18 @@
 				9E2B9313927BA870A530AB5F /* Components */,
 				C51FCA4DCF001D19C681E80A /* Home */,
 				01CA8209985D657755BC8CFE /* MovieDetail */,
+				F3F3F3F3F3F3F3F3F3F3F3F3 /* Settings */,
 				6150CA22321BE9DDDA04BC0C /* TVShowDetail */,
 			);
 			path = Views;
+			sourceTree = "<group>";
+		};
+		F3F3F3F3F3F3F3F3F3F3F3F3 /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				F2F2F2F2F2F2F2F2F2F2F2F2 /* SettingsView.swift */,
+			);
+			path = Settings;
 			sourceTree = "<group>";
 		};
 		6150CA22321BE9DDDA04BC0C /* TVShowDetail */ = {
@@ -304,6 +315,7 @@
 				CEE364CC951322F75CE0F190 /* TVShowViewModel.swift in Sources */,
 				2E4FA62259671F30192733C2 /* WatchLaterStore.swift in Sources */,
 				002291D169C1DDD9BF766B75 /* WatchLaterView.swift in Sources */,
+				F1F1F1F1F1F1F1F1F1F1F1F1 /* SettingsView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
