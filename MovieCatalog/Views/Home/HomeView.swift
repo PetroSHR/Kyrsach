@@ -3,16 +3,9 @@ import SwiftUI
 struct HomeView: View {
     @StateObject private var movieViewModel = MovieViewModel()
     @StateObject private var tvShowViewModel = TVShowViewModel()
-    @StateObject private var searchViewModel = MediaSearchViewModel()
     @EnvironmentObject private var watchLaterStore: WatchLaterStore
     @State private var selectedKind: MediaKind = .movies
     @State private var isShowingWatchLater = false
-    @State private var searchQuery = ""
-    @State private var isWaitingForSearch = false
-
-    private var searchTaskKey: String {
-        "\(selectedKind == .movies ? "movies" : "tvShows")-\(searchQuery)"
-    }
 
     var body: some View {
         NavigationStack {
@@ -28,7 +21,6 @@ struct HomeView: View {
                 selectedContent
             }
             .navigationTitle(selectedKind.navigationTitle)
-            .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     NavigationLink {
@@ -45,23 +37,6 @@ struct HomeView: View {
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel("Відкрити налаштування")
-                }
-
-                ToolbarItem(placement: .principal) {
-                    HStack(spacing: 7) {
-                        Image(systemName: "magnifyingglass")
-                            .foregroundStyle(.secondary)
-                        TextField("Пошук", text: $searchQuery)
-                            .font(.subheadline)
-                            .autocorrectionDisabled()
-                            .textInputAutocapitalization(.never)
-                            .submitLabel(.search)
-                            .accessibilityLabel("Пошук фільмів і серіалів")
-                    }
-                    .padding(.horizontal, 10)
-                    .frame(minWidth: 100, maxWidth: 190)
-                    .frame(height: 36)
-                    .background(Color.secondary.opacity(0.12), in: Capsule())
                 }
 
                 ToolbarItem(placement: .topBarTrailing) {
@@ -88,164 +63,35 @@ struct HomeView: View {
             .task(id: selectedKind) {
                 await loadSelectedContent()
             }
-            .task(id: searchTaskKey) {
-                let query = searchQuery.trimmingCharacters(in: .whitespacesAndNewlines)
-                searchViewModel.clearResults()
-                guard query.count >= 2 else {
-                    isWaitingForSearch = false
-                    return
-                }
-                isWaitingForSearch = true
-
-                do {
-                    try await Task.sleep(nanoseconds: 350_000_000)
-                } catch {
-                    return
-                }
-                isWaitingForSearch = false
-                guard !Task.isCancelled else { return }
-                await searchViewModel.search(query: query, forTVShows: selectedKind == .tvShows)
-            }
         }
     }
 
     @ViewBuilder
     private var selectedContent: some View {
-        if !searchQuery.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-            searchResultsContent
-        } else {
-            switch selectedKind {
-            case .movies:
-                if movieViewModel.isLoading && movieViewModel.popularMovies.isEmpty {
-                    LoadingView()
-                } else if let error = movieViewModel.errorMessage,
-                          movieViewModel.popularMovies.isEmpty,
-                          movieViewModel.trendingMovies.isEmpty {
-                    ErrorView(message: error) {
-                        Task { await movieViewModel.loadMovies() }
-                    }
-                } else {
-                    movieLists
+        switch selectedKind {
+        case .movies:
+            if movieViewModel.isLoading && movieViewModel.popularMovies.isEmpty {
+                LoadingView()
+            } else if let error = movieViewModel.errorMessage,
+                      movieViewModel.popularMovies.isEmpty,
+                      movieViewModel.trendingMovies.isEmpty {
+                ErrorView(message: error) {
+                    Task { await movieViewModel.loadMovies() }
                 }
-            case .tvShows:
-                if tvShowViewModel.isLoading && tvShowViewModel.popularTVShows.isEmpty {
-                    LoadingView()
-                } else if let error = tvShowViewModel.errorMessage,
-                          tvShowViewModel.popularTVShows.isEmpty,
-                          tvShowViewModel.trendingTVShows.isEmpty {
-                    ErrorView(message: error) {
-                        Task { await tvShowViewModel.loadTVShows() }
-                    }
-                } else {
-                    tvShowLists
-                }
-            }
-        }
-    }
-
-    @ViewBuilder
-    private var searchResultsContent: some View {
-        let query = searchQuery.trimmingCharacters(in: .whitespacesAndNewlines)
-
-        if query.count < 2 {
-            ContentUnavailableView(
-                "Пошук",
-                systemImage: "magnifyingglass",
-                description: Text("Введіть щонайменше 2 символи.")
-            )
-        } else if isWaitingForSearch || searchViewModel.isLoading {
-            LoadingView()
-        } else if let error = searchViewModel.errorMessage {
-            ErrorView(message: error) {
-                Task { await searchViewModel.search(query: query, forTVShows: selectedKind == .tvShows) }
-            }
-        } else if selectedKind == .movies {
-            if searchViewModel.movies.isEmpty {
-                ContentUnavailableView(
-                    "Нічого не знайдено",
-                    systemImage: "film",
-                    description: Text("Спробуйте змінити пошуковий запит.")
-                )
             } else {
-                ScrollView {
-                    LazyVStack(spacing: 14) {
-                        ForEach(searchViewModel.movies) { movie in
-                            NavigationLink(value: movie) {
-                                HStack(alignment: .top, spacing: 12) {
-                                    PosterImageView(path: movie.posterPath, size: "w185")
-                                        .frame(width: 64, height: 96)
-                                        .clipShape(RoundedRectangle(cornerRadius: 8))
-                                    VStack(alignment: .leading, spacing: 6) {
-                                        Text(movie.title)
-                                            .font(.headline)
-                                            .foregroundStyle(.primary)
-                                            .lineLimit(2)
-                                        Label {
-                                            Text(movie.voteAverage, format: .number.precision(.fractionLength(1)))
-                                        } icon: {
-                                            Image(systemName: "star.fill")
-                                        }
-                                            .font(.caption)
-                                            .foregroundStyle(.yellow)
-                                        Text(movie.overview.isEmpty ? "Опис відсутній." : movie.overview)
-                                            .font(.caption)
-                                            .foregroundStyle(.secondary)
-                                            .lineLimit(3)
-                                    }
-                                    Spacer(minLength: 0)
-                                }
-                                .frame(maxWidth: .infinity, alignment: .leading)
-                                .contentShape(Rectangle())
-                            }
-                            .buttonStyle(.plain)
-                            .padding(.horizontal)
-                        }
-                    }
-                    .padding(.vertical)
-                }
+                movieLists
             }
-        } else if searchViewModel.tvShows.isEmpty {
-            ContentUnavailableView(
-                "Нічого не знайдено",
-                systemImage: "tv",
-                description: Text("Спробуйте змінити пошуковий запит.")
-            )
-        } else {
-            ScrollView {
-                LazyVStack(spacing: 14) {
-                    ForEach(searchViewModel.tvShows) { show in
-                        NavigationLink(value: show) {
-                            HStack(alignment: .top, spacing: 12) {
-                                PosterImageView(path: show.posterPath, size: "w185")
-                                    .frame(width: 64, height: 96)
-                                    .clipShape(RoundedRectangle(cornerRadius: 8))
-                                VStack(alignment: .leading, spacing: 6) {
-                                    Text(show.name)
-                                        .font(.headline)
-                                        .foregroundStyle(.primary)
-                                        .lineLimit(2)
-                                    Label {
-                                        Text(show.voteAverage, format: .number.precision(.fractionLength(1)))
-                                    } icon: {
-                                        Image(systemName: "star.fill")
-                                    }
-                                        .font(.caption)
-                                        .foregroundStyle(.yellow)
-                                    Text(show.overview.isEmpty ? "Опис відсутній." : show.overview)
-                                        .font(.caption)
-                                        .foregroundStyle(.secondary)
-                                        .lineLimit(3)
-                                }
-                                Spacer(minLength: 0)
-                            }
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                            .contentShape(Rectangle())
-                        }
-                        .buttonStyle(.plain)
-                        .padding(.horizontal)
-                    }
+        case .tvShows:
+            if tvShowViewModel.isLoading && tvShowViewModel.popularTVShows.isEmpty {
+                LoadingView()
+            } else if let error = tvShowViewModel.errorMessage,
+                      tvShowViewModel.popularTVShows.isEmpty,
+                      tvShowViewModel.trendingTVShows.isEmpty {
+                ErrorView(message: error) {
+                    Task { await tvShowViewModel.loadTVShows() }
                 }
-                .padding(.vertical)
+            } else {
+                tvShowLists
             }
         }
     }

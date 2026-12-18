@@ -35,7 +35,6 @@
 		DCD8817F0773E24FE20E0C8F /* Movie.swift in Sources */ = {isa = PBXBuildFile; fileRef = D398D06D5692356FF84292C8 /* Movie.swift */; };
 		F3082C47F58F8C1676A9F94E /* TVShow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52421E283B07A588345DAEDE /* TVShow.swift */; };
 		FD8F3ED2E33701E391441A49 /* MovieDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C54A92D52FC9519642125F00 /* MovieDetailView.swift */; };
-		A7C31F08E2464F9A8C2B761D /* MediaSearchViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6D42A19F35740C98D1E5A7B /* MediaSearchViewModel.swift */; };
 		F1F1F1F1F1F1F1F1F1F1F1F1 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2F2F2F2F2F2F2F2F2F2F2F2 /* SettingsView.swift */; };
 /* End PBXBuildFile section */
 
@@ -71,7 +70,6 @@
 		F0C3026036493220F45C593D /* TVShowDetail.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TVShowDetail.swift; sourceTree = "<group>"; };
 		F642725E92A6BA975B144364 /* TMDBClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TMDBClient.swift; sourceTree = "<group>"; };
 		FA11CEF64162A719E585950C /* AppConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppConfig.swift; sourceTree = "<group>"; };
-		B6D42A19F35740C98D1E5A7B /* MediaSearchViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaSearchViewModel.swift; sourceTree = "<group>"; };
 		F2F2F2F2F2F2F2F2F2F2F2F2 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -170,7 +168,6 @@
 				3EDAD13ED159017FF32451CD /* MovieViewModel.swift */,
 				A23212F07DDDFF76A6FC6C94 /* TVShowDetailViewModel.swift */,
 				D9FF476911A7A90E615B8819 /* TVShowViewModel.swift */,
-				B6D42A19F35740C98D1E5A7B /* MediaSearchViewModel.swift */,
 			);
 			path = ViewModels;
 			sourceTree = "<group>";
@@ -319,7 +316,6 @@
 				2E4FA62259671F30192733C2 /* WatchLaterStore.swift in Sources */,
 				002291D169C1DDD9BF766B75 /* WatchLaterView.swift in Sources */,
 				F1F1F1F1F1F1F1F1F1F1F1F1 /* SettingsView.swift in Sources */,
-				A7C31F08E2464F9A8C2B761D /* MediaSearchViewModel.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

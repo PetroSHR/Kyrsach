@@ -20,11 +20,6 @@ final class TMDBClient {
         try await request(.movieDetails(id: id))
     }
 
-    func searchMovies(query: String) async throws -> [Movie] {
-        let response: TMDBListResponse<Movie> = try await request(.searchMovies(query: query))
-        return response.results
-    }
-
     func fetchTVShows(from endpoint: TMDBEndpoint) async throws -> [TVShow] {
         let response: TMDBListResponse<TVShow> = try await request(endpoint)
         return response.results
@@ -32,11 +27,6 @@ final class TMDBClient {
 
     func fetchTVShowDetails(id: Int) async throws -> TVShowDetail {
         try await request(.tvShowDetails(id: id))
-    }
-
-    func searchTVShows(query: String) async throws -> [TVShow] {
-        let response: TMDBListResponse<TVShow> = try await request(.searchTVShows(query: query))
-        return response.results
     }
 
     private func request<Response: Decodable>(_ endpoint: TMDBEndpoint) async throws -> Response {
