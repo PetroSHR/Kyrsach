@@ -17,33 +17,6 @@ struct HomeView: View {
     var body: some View {
         NavigationStack {
             VStack(spacing: 12) {
-                HStack(spacing: 8) {
-                    Image(systemName: "magnifyingglass")
-                        .foregroundStyle(.secondary)
-                    TextField("Пошук фільмів і серіалів", text: $searchQuery)
-                        .font(.subheadline)
-                        .autocorrectionDisabled()
-                        .textInputAutocapitalization(.never)
-                        .submitLabel(.search)
-                        .accessibilityLabel("Пошук фільмів і серіалів")
-
-                    if !searchQuery.isEmpty {
-                        Button {
-                            searchQuery = ""
-                        } label: {
-                            Image(systemName: "xmark.circle.fill")
-                                .foregroundStyle(.secondary)
-                        }
-                        .buttonStyle(.plain)
-                        .accessibilityLabel("Очистити пошук")
-                    }
-                }
-                .padding(.horizontal, 12)
-                .frame(height: 44)
-                .background(Color.secondary.opacity(0.12), in: RoundedRectangle(cornerRadius: 12))
-                .padding(.horizontal)
-                .padding(.top, 8)
-
                 Picker("Тип контенту", selection: $selectedKind) {
                     Text("Фільми").tag(MediaKind.movies)
                     Text("Серіали").tag(MediaKind.tvShows)
@@ -58,20 +31,37 @@ struct HomeView: View {
             .navigationBarTitleDisplayMode(.large)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
-                    NavigationLink {
-                        SettingsView()
-                    } label: {
-                        HStack(spacing: 7) {
-                            Image(systemName: "person.crop.circle.fill")
-                            Text("Petro")
+                    HStack(spacing: 8) {
+                        NavigationLink {
+                            SettingsView()
+                        } label: {
+                            HStack(spacing: 7) {
+                                Image(systemName: "person.crop.circle.fill")
+                                Text("Petro")
+                            }
+                            .font(.subheadline.weight(.medium))
+                            .padding(.horizontal, 10)
+                            .padding(.vertical, 7)
+                            .background(Color.secondary.opacity(0.12), in: Capsule())
                         }
-                        .font(.subheadline.weight(.medium))
+                        .accessibilityLabel("Відкрити налаштування")
+
+                        HStack(spacing: 7) {
+                            Image(systemName: "magnifyingglass")
+                                .foregroundStyle(.secondary)
+                            TextField("Пошук", text: $searchQuery)
+                                .font(.subheadline)
+                                .autocorrectionDisabled()
+                                .textInputAutocapitalization(.never)
+                                .submitLabel(.search)
+                                .accessibilityLabel("Пошук фільмів і серіалів")
+                        }
                         .padding(.horizontal, 10)
-                        .padding(.vertical, 7)
+                        .frame(width: 155, height: 36)
                         .background(Color.secondary.opacity(0.12), in: Capsule())
                     }
                     .buttonStyle(.plain)
-                    .accessibilityLabel("Відкрити налаштування")
+                    .accessibilityElement(children: .contain)
                 }
 
                 ToolbarItem(placement: .topBarTrailing) {
