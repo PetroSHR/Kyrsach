@@ -28,40 +28,40 @@ struct HomeView: View {
                 selectedContent
             }
             .navigationTitle(selectedKind.navigationTitle)
-            .navigationBarTitleDisplayMode(.inline)
+            .navigationBarTitleDisplayMode(.large)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
-                    NavigationLink {
-                        SettingsView()
-                    } label: {
-                        HStack(spacing: 7) {
-                            Image(systemName: "person.crop.circle.fill")
-                            Text("Petro")
+                    HStack(spacing: 8) {
+                        NavigationLink {
+                            SettingsView()
+                        } label: {
+                            HStack(spacing: 7) {
+                                Image(systemName: "person.crop.circle.fill")
+                                Text("Petro")
+                            }
+                            .font(.subheadline.weight(.medium))
+                            .padding(.horizontal, 10)
+                            .padding(.vertical, 7)
+                            .background(Color.secondary.opacity(0.12), in: Capsule())
                         }
-                        .font(.subheadline.weight(.medium))
+                        .accessibilityLabel("Відкрити налаштування")
+
+                        HStack(spacing: 7) {
+                            Image(systemName: "magnifyingglass")
+                                .foregroundStyle(.secondary)
+                            TextField("Пошук", text: $searchQuery)
+                                .font(.subheadline)
+                                .autocorrectionDisabled()
+                                .textInputAutocapitalization(.never)
+                                .submitLabel(.search)
+                                .accessibilityLabel("Пошук фільмів і серіалів")
+                        }
                         .padding(.horizontal, 10)
-                        .padding(.vertical, 7)
+                        .frame(width: 155, height: 36)
                         .background(Color.secondary.opacity(0.12), in: Capsule())
                     }
                     .buttonStyle(.plain)
-                    .accessibilityLabel("Відкрити налаштування")
-                }
-
-                ToolbarItem(placement: .principal) {
-                    HStack(spacing: 7) {
-                        Image(systemName: "magnifyingglass")
-                            .foregroundStyle(.secondary)
-                        TextField("Пошук", text: $searchQuery)
-                            .font(.subheadline)
-                            .autocorrectionDisabled()
-                            .textInputAutocapitalization(.never)
-                            .submitLabel(.search)
-                            .accessibilityLabel("Пошук фільмів і серіалів")
-                    }
-                    .padding(.horizontal, 10)
-                    .frame(minWidth: 100, maxWidth: 190)
-                    .frame(height: 36)
-                    .background(Color.secondary.opacity(0.12), in: Capsule())
+                    .accessibilityElement(children: .contain)
                 }
 
                 ToolbarItem(placement: .topBarTrailing) {
